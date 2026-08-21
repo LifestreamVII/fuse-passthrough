@@ -10,5 +10,5 @@ find_package(PkgConfig REQUIRED)
 pkg_check_modules(FUSE3 REQUIRED IMPORTED_TARGET fuse3)
 
 # Add our source files to an executable target
-add_executable(smartfs src/main.cpp)
+add_executable(smartfs src/main.cpp src/state.cpp)
 target_link_libraries(smartfs PkgConfig::FUSE3)
