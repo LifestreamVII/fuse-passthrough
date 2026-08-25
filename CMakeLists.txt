@@ -10,5 +10,13 @@ find_package(PkgConfig REQUIRED)
 pkg_check_modules(FUSE3 REQUIRED IMPORTED_TARGET fuse3)
 
 # Add our source files to an executable target
-add_executable(smartfs src/main.cpp src/state.cpp)
+add_executable(
+    smartfs
+    src/main.cpp
+    src/state.cpp
+    src/passthrough.cpp
+    src/virtual_registry.cpp
+    src/nodes/yd_node.cpp
+)
+target_include_directories(smartfs PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
 target_link_libraries(smartfs PkgConfig::FUSE3)
