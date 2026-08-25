@@ -2,7 +2,7 @@
 // This file defines the VirtualNode abstract base class, which represents a virtual node in a filesystem.
 #ifndef VIRTUAL_NODE_H
 #define VIRTUAL_NODE_H
-#include <fuse_lowlevel.h>
+#include "state.h"
 #include <cerrno>
 
 class VirtualNode {
